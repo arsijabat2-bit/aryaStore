@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Web Teman</title>
+
+<!-- ===== CSS ===== -->
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  margin: 0;
+}
+
+header {
+  background: #ff5e78;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+.container {
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 400px;
+  margin: auto;
+}
+
+input, button {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+}
+
+button {
+  background: #ff5e78;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+nav button {
+  width: auto;
+  margin-right: 5px;
+}
+
+.gallery img {
+  width: 100px;
+  margin: 5px;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Web Teman</h2>
+</header>
+
+<div class="container">
+
+  <!-- ===== LOGIN ===== -->
+  <div id="login" class="card">
+    <h3>Login</h3>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </div>
+
+  <!-- ===== DASHBOARD ===== -->
+  <div id="dashboard" class="card" style="display:none;">
+    <nav>
+      <button onclick="showPage('home')">Dashboard</button>
+      <button onclick="showPage('gallery')">Galeri</button>
+      <button onclick="showPage('account')">Akun</button>
+      <button onclick="logout()">Logout</button>
+    </nav>
+
+    <!-- HOME -->
+    <div id="home">
+      <h3>Dashboard</h3>
+      <p>Selamat datang, <span id="user"></span> 👋</p>
+    </div>
+
+    <!-- GALERI -->
+    <div id="gallery" style="display:none;">
+      <h3>Galeri Teman</h3>
+      <div class="gallery">
+        <img src="img.jpg">
+        
+      </div>
+    </div>
+
+    <!-- AKUN -->
+    <div id="account" style="display:none;">
+      <h3>Akun Saya</h3>
+      <p>Username: <b><span id="accountUser"></span></b></p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+function login() {
+  let user = document.getElementById("username").value;
+  let pass = document.getElementById("password").value;
+
+  if (user === "" || pass === "") {
+    alert("Isi username dan password!");
+    return;
+  }
+
+  localStorage.setItem("user", user);
+  showDashboard();
+}
+
+function showDashboard() {
+  document.getElementById("login").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+
+  let user = localStorage.getItem("user");
+  document.getElementById("user").innerText = user;
+  document.getElementById("accountUser").innerText = user;
+}
+
+function showPage(page) {
+  document.getElementById("home").style.display = "none";
+  document.getElementById("gallery").style.display = "none";
+  document.getElementById("account").style.display = "none";
+
+  document.getElementById(page).style.display = "block";
+}
+
+function logout() {
+  localStorage.removeItem("user");
+  location.reload();
+}
+
+// Auto login jika sudah pernah login
+if (localStorage.getItem("user")) {
+  showDashboard();
+}
+</script>
+
+</body>
+</html> 
